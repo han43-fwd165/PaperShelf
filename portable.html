@@ -1,0 +1,384 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>研究文献库</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f6;color:#1e3835;font:14px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif}a{color:inherit;text-decoration:none}button,select,input{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;background:none;padding:0}svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+aside{position:fixed;inset:0 auto 0 0;width:252px;background:#142f30;color:#d9e7e4;display:flex;flex-direction:column;overflow:auto;padding:30px 19px 18px;scrollbar-width:thin;scrollbar-color:#446461 transparent}.brand{display:flex;align-items:center;gap:12px;padding:0 9px 28px;font-weight:600;font-size:20px;letter-spacing:2px}.brand svg{width:32px;height:32px;color:#96ddc2}.eyebrow{letter-spacing:2px;font-size:11px;color:#83aaa4;margin:25px 10px 10px}
+nav button,aside .foot{display:flex;width:100%;align-items:center;text-align:left;padding:10px;gap:10px;border-radius:7px;margin:2px 0;font-weight:500}nav button:hover,.foot:hover{background:#234646}nav .on{color:#eefff8;background:#2b5754}nav button{overflow-wrap:anywhere}nav small{margin-left:auto;font-size:12px;color:#9ebbb6;font-variant-numeric:tabular-nums}.sub{padding:5px 0 5px 38px;font-size:13px;color:#acc9c4}.sub.on{color:#a4f1cc;background:transparent}.sub.on:before{content:"";width:6px;height:6px;border-radius:50%;background:#95e3c4;margin-left:-16px}.footer{margin-top:auto;padding-top:34px}.foot{font-size:13px;color:#aed0c8}
+main{margin-left:252px;padding:0 clamp(24px,4.1vw,80px) 42px;max-width:1640px}.top{display:flex;justify-content:space-between;align-items:center;height:82px;gap:20px}.search{display:flex;gap:12px;align-items:center;background:white;border:1px solid #dbe2df;border-radius:9px;padding:10px 14px;width:min(640px,72%);color:#55716d}.search:focus-within{outline:2px solid #69a996}.search input{outline:none;border:0;width:100%;background:none}kbd{font-size:12px;border:1px solid #d7e0dd;padding:0 6px;border-radius:4px}.action{padding:10px 17px;background:#176b59;color:#fff;display:inline-flex;align-items:center;gap:8px;border-radius:8px;white-space:nowrap}.action:hover{background:#0d5447}
+.head{position:relative;overflow:hidden;border-top:1px solid #dfe5e2;padding:28px 0 22px}.head svg{position:absolute;right:0;top:12px;height:110px;width:35%;stroke:#68ab99;stroke-width:1;opacity:.56;pointer-events:none}h1{font-size:30px;line-height:1.45;margin:0 0 7px;letter-spacing:1px}#info{color:#6c7d79}.bar,.types,.filters,.pages{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar{justify-content:space-between;margin-bottom:16px;gap:12px}.types button,.pages button{padding:7px 13px;border-radius:7px;border:1px solid transparent;color:#506964}.types .chosen{color:#175e50;background:#dbece5;font-weight:600}.types button:hover,.pages button:hover{border-color:#7fac9e}.filters select{max-width:155px;background:#fff;border-radius:7px;border:1px solid #dbe2dd;padding:7px 8px;font-size:13px}.list{background:white;border-radius:12px;border:1px solid #dde5e1;overflow:hidden}article{display:flex;padding:19px 22px 18px 16px;border-top:1px solid #e9eeeb;gap:14px;align-items:flex-start}article:first-child{border-top:0}article:hover{background:#fcfdfa}.star{color:#aab8b4;padding:3px}.star.active svg{fill:#dea942;stroke:#c38a2a}.star:hover{color:#ae822d}.entry{flex:1;min-width:0}.title{display:block;font:600 17px/1.45 "Segoe UI",sans-serif;color:#183b38;overflow-wrap:anywhere}.title:hover,.tag:hover,summary:hover{text-decoration:underline;color:#137662}.meta{font-size:13px;color:#607571;margin:5px 0 9px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.meta b{color:#34524f}.meta span{border-left:1px solid #dbe3df;line-height:1.1;padding-left:10px}.labels{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.tag,.kind{font-size:12px;background:#edf5f2;color:#326e62;padding:2px 8px;border-radius:5px}.kind{color:#64716e;background:#f2f3f2}.c{background:#fbefe3;color:#9f5822}.g{background:#f0eef9;color:#66568c}.pdf{display:flex;align-items:center;gap:6px;margin:auto 0 auto 8px;border:1px solid #d5e4df;padding:6px 12px;border-radius:7px;color:#16715c;font-size:13px;font-weight:600}.pdf:hover{background:#e6f4ef}.pdf svg{width:16px}.detail{font-size:12px;color:#718481;overflow-wrap:anywhere}.detail summary{list-style:none;margin-top:7px;display:inline-block}.detail summary:after{content:'  ﹀'}.detail[open] summary:after{content:'  ︿'}.detail div{padding:8px 10px;margin-top:5px;background:#f7f9f8}.detail a{text-decoration:underline;color:#156755}.pages{justify-content:center;margin-top:20px}.pages button{background:#fff;border-color:#dbe2dd}.pages button:disabled{opacity:.4}.empty{text-align:center;padding:65px 20px}.empty button{color:#176b59;text-decoration:underline}.hidden,[hidden]{display:none!important}dialog{border:0;max-width:min(500px,90vw);border-radius:14px;color:#254541;padding:26px 34px;line-height:1.9}dialog::backdrop{background:#0c282865}dialog h2{margin-top:0}dialog a{color:#176b59;text-decoration:underline}.close{float:right;font-size:22px}.mobile{display:none}#reset{color:#206e60;font-size:13px;margin-left:12px}
+@media(max-width:900px){aside{display:none;z-index:4;width:270px}aside.open{display:flex}.mobile{display:block}main{margin:0;padding:0 16px 38px}.top{gap:10px;height:70px}.search{flex:1;min-width:0}.action{padding:10px}.head{padding:19px 0}.head svg,kbd{display:none}h1{font-size:25px}article{padding:15px 11px;gap:7px}.title{font-size:15px}.pdf{margin-left:0;padding:6px}.pdf svg{display:none}.types button{padding:5px 9px}.filters select{max-width:30vw}.bar{gap:8px}.filters{gap:5px}}
+.pathline{display:flex;align-items:flex-start;gap:9px;margin:10px 0 1px;color:#657d77;font:12px/1.65 Consolas,"Microsoft YaHei",monospace}.pathline span{overflow-wrap:anywhere;user-select:all}.copy{flex:none;color:#126554;border:1px solid #caddd7;border-radius:5px;font:12px/19px "Microsoft YaHei";padding:0 7px}.copy:hover{background:#e1f1e9}.pdf{white-space:nowrap} @media(max-width:700px){article{position:relative;padding-bottom:42px}.pdf{position:absolute;bottom:8px;left:44px}.pathline{display:block}.copy{display:block;margin-bottom:4px}}
+.line,.ops{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 8px}.ops{justify-content:flex-end;gap:22px;margin:20px 0 0}.mini,.edit,.projectChip{color:#166e5e;font-size:13px}.edit{padding:1px 6px}.edit:hover,.mini:hover{text-decoration:underline}.projectChip{background:#e6edf9;color:#375990}#deleteProject{margin-right:auto;color:#aa4337}#projectError{color:#aa4337}#editor,#manage{width:min(506px,94vw);padding:26px;max-height:90vh}#editingTitle{font:600 15px/1.5 "Segoe UI";overflow-wrap:anywhere}.hint{color:#687c76;font-size:13px}dialog input[type=text],#tagInput{display:block;padding:9px;border:1px solid #b6cbc4;border-radius:6px;width:100%;margin:4px 0 15px}#tagInput{width:85%;margin:0}#projectChecks{max-height:185px;overflow:auto}#projectChecks label{display:block;padding:4px;cursor:pointer;overflow-wrap:anywhere}input[type=checkbox]{accent-color:#176b59}#newProject{margin-top:10px;border:1px dashed #4f7973;color:#bbe8d9}#editProject{margin-left:18px}.tag{overflow-wrap:anywhere}#restoreLabel{cursor:pointer;margin-left:18px}#restore{display:none}h1{overflow-wrap:anywhere}
+#diskStatus{display:inline-block;position:relative;margin-left:14px;font-size:12px;color:#216f5b;background:#e7f2ea;border-radius:6px;padding:3px 9px}#diskStatus.error,#editorState.error{color:#98311b;background:#ffede2}#recover{position:relative;padding:10px 0 0;color:#105e51}#retryDisk{margin-left:18px;text-decoration:underline}#connectDisk{text-decoration:underline}button:disabled{opacity:.58;cursor:wait}@media(max-width:650px){#diskStatus{display:block;width:fit-content;margin:7px 0}}
+.plain{color:#135c4e;background:#eef7f2;padding:8px 14px;border:1px solid #c3ddd3;border-radius:8px}#folderDialog,#verify{width:min(500px,94vw);max-height:90vh}dialog select,dialog textarea,#verifyForm input:not([type=checkbox]),#folderName{font:inherit;display:block;width:100%;background:white;color:#183b38;border:1px solid #c5d5ce;border-radius:7px;padding:7px 10px;margin:4px 0 12px}dialog textarea{resize:vertical}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#progress{font-size:13px;color:#356967}.starter svg{width:42px;height:42px;stroke:#297963;stroke-width:1.25}.starter h2{margin:13px 0 4px;font-size:22px}.starter p{margin:0 auto 23px;color:#5f7872}.starter button{font-size:14px;text-decoration:none}.starter .action{color:white}#newFolder{margin-top:5px}#project{display:none}#help{margin-top:4px}#about,#guide{width:min(495px,94vw);max-height:90vh}.starter .plain{color:#135c4e}#folderForm h2,#verifyForm h2{margin-bottom:12px}#exitApp{opacity:.85}
+#quickUpdate{background:#e2eee8;color:#12634f}#quickUpdate:hover{background:#c9e6d9}.top{gap:12px}.search{flex:1;min-width:0}
+.paperOps{display:flex;flex-direction:column;align-items:center;gap:12px;margin:auto 0 auto 6px}
+.paperOps .pdf{margin:0}.removePaper{color:#995047;font-size:12px;padding:3px 8px;border-radius:5px}.removePaper:hover{background:#fff0eb;color:#9e342b}
+#notice{background:#e3f2ea;color:#134e43;border-radius:8px;padding:10px 14px;margin-bottom:14px;overflow-wrap:anywhere}
+#notice:has(#seeTrash){position:fixed;bottom:22px;right:22px;max-width:90vw;box-shadow:0 3px 20px #09342722;z-index:3;border:1px solid #aecfc1}#notice button{margin-left:12px;text-decoration:underline}#notice details{max-height:230px;overflow:auto}#notice p{margin:4px 0}
+#trashFolder{margin:0 12px;color:#176b59;text-decoration:underline;position:relative}
+@media(max-width:700px){.top{gap:6px;flex-wrap:wrap;height:auto;padding:12px 0}.top .search{flex-basis:70%}.paperOps{position:absolute;bottom:7px;left:40px;flex-direction:row}.paperOps .pdf{position:static}.paperOps button{white-space:nowrap}article{padding-bottom:52px}}
+</style>
+<aside><button class="brand" id="home"></button><nav id="nav"></nav><button class="foot" id="newProject">＋ 新建项目</button><button class="foot" id="newFolder">＋ 新建目录</button><div class="footer"><button class="foot" data-folder="root">打开数据文件夹</button><button class="foot" id="help">使用说明</button><a class="foot" href="/catalog.csv" download="文献清单.csv" id="export">导出文献清单</a><button class="foot" id="exitApp">退出程序</button></div></aside>
+<main><div class="top"><button class="mobile" id="menu" aria-label="分类"></button><label class="search"><span id="glass"></span><input id="q" type="search" placeholder="搜索题名、作者、主题、期刊、DOI 或项目" autocomplete="off"><kbd>/</kbd></label><button class="action" id="quickUpdate">更新文献库</button><button class="action" id="add">导入文献</button></div>
+<div class="head"><svg viewBox="0 0 360 110" id="flow" aria-hidden="true"></svg><h1></h1><span id="info"></span><button hidden id="trashFolder" data-folder="trash">打开垃圾箱文件夹</button><span id="diskStatus" role="status">正在读取本地文件…</span><div id="recover" hidden><button id="retryDisk">刷新页面</button></div><button id="editProject" class="mini" hidden>管理项目</button><button id="reset" hidden>清除筛选</button></div>
+<div class="bar"><div class="types" id="types"></div><div class="filters"><select id="project" aria-label="来源目录"></select><select id="year" aria-label="发表年份"></select><select id="sort" aria-label="排序"><option>年份从新到旧</option><option>年份从旧到新</option><option>最近加入</option><option>第一作者</option></select></div></div>
+<div id="notice" role="status" hidden></div><div id="list" class="list"></div><div class="pages" id="pages"></div></main>
+<dialog id="guide"><button class="close" aria-label="关闭">×</button><h2>向文献库添加 PDF</h2>
+<p>1　打开待导入文件夹，把 PDF 复制进去。</p>
+<button class="plain" data-folder="inbox">打开待导入</button>
+<p>已建好方向或主题？也可把 PDF 放进对应子目录，直接按该目录归档。</p>
+<button class="plain" data-folder="lib">打开馆藏</button>
+<p>2　选择识别方式，点击更新。更新时会移动和重命名库内的文件。</p>
+<label><input id="online" type="checkbox" checked> 联网核对 DOI 或 arXiv 编号</label>
+<p class="hint">仅向 Crossref 或 arXiv 查询文献编号，PDF 保留在本机。未识别的资料可在“待核对”补全信息。</p>
+<button class="action" id="update">更新文献库</button><span id="progress" role="status"></span><p class="hint">新文件按类型、年份、来源、第一作者姓和题名命名。移入垃圾箱后可从左栏恢复，更新不会扫描垃圾箱。</p></dialog>
+<dialog id="about"><button class="close" data-cancel>×</button><h2>使用说明</h2>
+<p>“新建目录”用于创建研究方向和子目录。“新建项目”用于跨目录组织资料。一篇文献可以加入多个项目。</p>
+<p>点击“导入文献”，把 PDF 复制到文件夹后点击“更新文献库”。也可以在资源管理器里新建子目录，调整文件位置后再更新。</p>
+<p>点击标题打开 PDF。按 / 搜索，多个词用空格隔开。点“编辑标签”选择项目，项目、标签和收藏都保存在本机。</p>
+<p>完整备份时，请退出程序并复制整个“我的文献库”文件夹。下列操作仅包含项目、标签和收藏。详细操作见压缩包内的《使用说明》。</p>
+<button id="backup" class="mini">导出项目标签</button><label class="mini" id="restoreLabel">导入项目标签<input type="file" id="restore" accept=".json"></label></dialog>
+<dialog id="folderDialog"><form id="folderForm"><h2>新建目录</h2><label>上级目录<select id="parent"></select></label><label>目录名称<input id="folderName" required maxlength="70" placeholder="输入研究方向或主题"></label>
+<label>自动分类关键词（可选）<textarea rows="4" id="words" placeholder="每行一个词组，匹配文献题名"></textarea></label><p class="hint">新论文命中任一关键词即归入此目录。匹配多个目录时，请在“待核对”中选择。</p>
+<div class="ops"><button type="button" data-cancel>取消</button><button type="submit" class="action">创建目录</button></div></form></dialog>
+<dialog id="verify"><form id="verifyForm"><h2>补全文献信息</h2><button type="button" id="seePdf" class="mini">查看 PDF</button>
+<label>题名<textarea name="title" required rows="2"></textarea></label>
+<div class="pair"><label>出版年份<input name="year" required pattern="[0-9]{4}" placeholder="四位年份"></label><label>第一作者姓氏<input name="surname" required></label></div>
+<div class="pair"><label>来源简称<input name="source" required placeholder="期刊、出版社或学校"></label><label>类型<select name="kind"><option>论文</option><option>综述</option><option>专著</option><option>博士论文</option><option>硕士论文</option><option>学士论文</option><option>研究报告</option><option>其他文档</option></select></label></div>
+<label>归入目录<select name="folder"></select></label><label><input name="draft" type="checkbox"> 属于预印本或未正式发表的稿件</label>
+<div class="ops"><button type="button" data-cancel>取消</button><button type="submit" class="action">保存并归档</button></div></form></dialog>
+<datalist id="directions"></datalist><datalist id="tagOptions"></datalist>
+<dialog id="editor"><h2>编辑标签</h2><p id="editingTitle"></p>
+<div class="line"><strong>所属项目</strong><button class="mini" id="tagProject">＋ 新建项目</button></div>
+<div id="projectChecks"></div>
+<div class="line"><strong>主题标签</strong><button class="mini" id="resetTags">恢复自动标签</button></div>
+<div id="selectedTags" class="labels"></div>
+<div class="line"><input id="tagInput" placeholder="输入或选择标签，回车添加" list="tagOptions" maxlength="100"><button class="mini" id="addTag">添加</button></div>
+<p class="hint" id="editorState" role="status">修改自动保存到本机，不会移动 PDF。</p>
+<div class="ops"><button id="saveTags" class="action">完成</button></div></dialog>
+<dialog id="manage"><form id="projectForm"><h2 id="projectTitle">新建项目</h2>
+<label>研究方向<input type="text" list="directions" id="direction" required maxlength="60" placeholder="选择或输入新的研究方向"></label>
+<label>项目名称<input type="text" id="projectName" required maxlength="60" placeholder="输入小项目名称"></label>
+<p class="hint">创建后，点击文献的“编辑标签”将它加入项目。</p><div id="projectError"></div>
+<div class="ops"><button type="button" id="deleteProject">删除项目</button><button type="button" data-cancel>取消</button><button type="submit" class="action">保存项目</button></div></form></dialog>
+<script>
+const db=/*CATALOG*/;
+const $=s=>document.querySelector(s), el=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=p=>p.split('/').map(encodeURIComponent).join('/');
+const icons={bin:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',book:'M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3zM12 6v16M6 8h3M15 8h3',all:'M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z',star:'M12 2l3.1 6.5 7.1 1-5.1 5 1.2 7.1-6.3-3.4-6.3 3.4 1.2-7.1-5.1-5 7.1-1z',water:'M2 7q3-3 7 0t7 0q3-3 6 0M2 12q3-3 7 0t7 0q3-3 6 0M2 17q3-3 7 0t7 0q3-3 6 0',fire:'M12 2c1 8-9 8-7 15a8 8 0 0 0 15-4q-1-4-4-6v4q0-6-4-9zM12 14q-5 6 0 8 5-2 0-8z',grid:'M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',add:'M12 4v16M4 12h16',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',pdf:'M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3l-1 2M12 17h.1',down:'M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4',pending:'M3 4h18v16H3zM8 10h8M8 14h4',menu:'M3 6h18M3 12h18M3 18h18'};
+const ico=x=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[x]+'"/></svg>';
+el('home').innerHTML=ico('book')+'研究文献库';el('glass').innerHTML=ico('search');el('menu').innerHTML=ico('menu');
+for(const [a,b] of [['add','add'],['help','help'],['export','down']])el(a).insertAdjacentHTML('afterbegin',ico(b));
+el('flow').innerHTML=Array.from({length:15},(_,i)=>'<path d="M0 '+(78+i*1.45)+' C100 '+(78+i*1.3)+' 103 '+(4+i*3.7)+' 178 '+(15+i*4)+' S283 '+(123-i*2.7)+' 360 '+(26+i*2)+'"/>').join('');
+const groups=db.folders.filter(p=>!p.includes('/')).sort((a,b)=>a.localeCompare(b,'zh')),all='全部文献',fav='我的收藏',wait='待核对',q=el('q'),proj=el('project'),yr=el('year'),sort=el('sort'),size=36;
+let mode=all,kind='全部',page=1,sub='',stars=new Set();
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s·‐‑–—_-]/g,'');
+const records=db.rows.map(r=>({...r,type:r.kind.includes('士论文')?'学位论文':r.kind,text:norm([r.title,r.surname,r.authors,r.journal,r.source,r.doi,r.year,r.kind,r.group,r.topic,...r.tags,r.absolute,...r.projects].join(' '))}));
+function options(e,head,arr){e.innerHTML='<option value="">'+head+'</option>'+arr.map(v=>'<option>'+esc(v)+'</option>').join('')}
+options(proj,'来源目录',[...new Set(records.flatMap(r=>r.projects))].sort());options(yr,'全部年份',[...new Set(records.map(r=>r.year))].sort().reverse());
+function reset(){q.value=proj.value=yr.value='';kind='全部';page=1}
+function choose(m,t=''){el('notice').hidden=true;mode=m;sub=t;reset();$('aside').classList.remove('open');draw();scrollTo(0,0)}
+const endpoint='/labels';
+const storeKey='/*LOCAL_KEY*/';
+let labels={groups:[],items:{},stars:[]},revision='',ready=false,saving=false,loading=false;
+const msg=el('diskStatus');
+function status(text,error=false){
+ msg.textContent=text;
+ msg.classList.toggle('error',error);
+ el('recover').hidden=!error;
+ el('editorState').textContent=editorMessage(text,error);
+ el('editorState').classList.toggle('error',error);
+}
+function editorMessage(text,error){return error?text:text.includes('保存中')?text:'修改自动保存到本机，不会移动 PDF。'}
+function setBusy(value){
+ saving=value;
+ for(const node of document.querySelectorAll('#manage button,#editor button,#editor input,#manage input,#newProject,#restore,.star,.edit,#editProject'))node.disabled=value;
+}
+async function disk(data){
+ const headers={'X-Library-Key':storeKey};
+ const options={headers,cache:'no-store',signal:AbortSignal.timeout(9000)};
+ if(data){
+  headers['If-Match']=revision;
+  headers['Content-Type']='application/json';
+  Object.assign(options,{method:'POST',body:JSON.stringify(data)});
+ }
+ let response;
+ try{response=await fetch(endpoint,options)}
+ catch{throw Error('本地保存未连接，请双击“文献库.exe”后重试。')}
+ const x=await response.json();
+ if(!response.ok)throw Error(x.error||'本地文件读写失败');
+ return x
+}
+function useState(x){
+ revision=x.version;
+ labels=x.data;
+ stars=new Set(labels.stars||[]);
+ for(const r of records){
+  for(const k of r.aliases||[]){
+   if(!labels.items[r.id]&&labels.items[k]){labels.items[r.id]=labels.items[k];delete labels.items[k]}
+   if(stars.has(k)){stars.delete(k);stars.add(r.id)}
+  }
+ }
+ labels.stars=[...stars];
+ ready=true;
+ if(mode.startsWith('@')&&!labels.groups.some(g=>'@'+g.id===mode))mode=all;
+}
+function canEdit(){
+ if(!ready){alert(msg.textContent||'本地数据正在读取，请稍后重试。');return false}
+ return !saving
+}
+async function commit(next){
+ if(!canEdit())return false;
+ setBusy(true);
+ status('保存中…');
+ try{
+  const x=await disk(next);
+  useState(x);
+  status('已保存到本机 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false}));
+  return true
+ }catch(err){
+  status(err.message,true);ready=false;
+  alert(err.message);
+  return false
+ }finally{setBusy(false)}
+}
+async function readDisk(initial=false){
+ if(saving||loading||(!initial&&document.querySelector('dialog[open]')))return;
+ const atStart=revision;loading=true;
+ try{
+  const x=await disk();
+  if(ready&&(atStart!==revision||x.version===revision||saving||document.querySelector('dialog[open]')))return;
+  useState(x);status('已连接本地文件');draw()
+ }catch(e){if(!saving){ready=false;status(e.message,true)}}finally{loading=false}
+}
+window.addEventListener('focus',()=>{if(ready)readDisk()});
+window.addEventListener('beforeunload',e=>{if(saving||updating){e.preventDefault();e.returnValue=''}});
+setInterval(()=>{if(document.visibilityState==='visible'&&ready)readDisk()},6000);
+el('retryDisk').onclick=()=>location.reload();
+async function post(url,body={}){
+ const response=await fetch('/'+url,{method:'POST',headers:{'X-Library-Key':storeKey,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const result=await response.json();if(!response.ok)throw Error(result.error||'请重新打开文献库');return result
+}
+function notify(err){alert(err.message||'操作未完成，请重试。')}
+function openPdf(id){post('open',{id}).catch(notify)}
+function newFolder(){
+ const f=el('folderForm');f.reset();options(el('parent'),'新建顶层研究方向',db.folders);
+ if(groups.includes(mode))el('parent').value=[mode,sub].filter(Boolean).join('/');
+ el('folderDialog').showModal();el('folderName').focus()
+}
+el('newFolder').onclick=newFolder;
+el('folderForm').onsubmit=async e=>{
+ e.preventDefault();
+ try{await post('new',{parent:el('parent').value,name:el('folderName').value.trim(),keywords:el('words').value});location.reload()}catch(err){notify(err)}
+};
+let updating=false;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-folder]');if(b)post('folder',{name:b.dataset.folder}).catch(notify)});
+el('exitApp').onclick=async()=>{
+ if(updating||saving){alert('请等待保存完成。');return}
+ try{await post('exit');document.body.innerHTML='<div class="empty"><h2>文献库已退出</h2><p>可以关闭当前页面。下次使用时请重新双击程序。</p></div>'}catch(err){notify(err)}
+};
+function verifyItem(id){
+ const r=db.pending.find(x=>x.id===id);
+ if(!r.n){alert('PDF 无法读取，请检查“待核对”内的文件并重新更新。');return}
+ const f=el('verifyForm');f.reset();f.dataset.id=id;
+ options(f.elements.folder,'自动匹配或归入未分类',db.folders);
+ for(const k of ['title','year','surname','source','kind'])if(r[k])f.elements[k].value=r[k];
+ f.elements.draft.checked=!!r.draft;
+ if(db.folders.includes(r.preferred))f.elements.folder.value=r.preferred;
+ el('seePdf').onclick=()=>openPdf(id);
+ el('verify').showModal()
+}
+el('verifyForm').onsubmit=async e=>{
+ e.preventDefault();const f=e.target;const info=Object.fromEntries(new FormData(f));info.id=f.dataset.id;info.draft=f.elements.draft.checked;
+ try{const r=await post('complete',info);if(r.message==='重复')alert('同一论文已收录，来件已移到“重复与旧版本”。');location.reload()}catch(err){notify(err)}
+};
+const trashMode='垃圾箱';
+function busyFiles(value){
+ updating=value;
+ el('quickUpdate').textContent=value?'正在处理…':'更新文献库';
+ for(const x of document.querySelectorAll('#update,#quickUpdate,.removePaper,[data-recover]'))x.disabled=value;
+}
+function notice(result){
+ const box=el('notice');box.hidden=false;
+ box.innerHTML=esc(result.message)+(result.trash?'<button id="seeTrash">查看垃圾箱</button>':'')+'<button id="dismiss">关闭</button>';
+ if(result.changes?.length)box.innerHTML+='<details><summary>查看命名前后对照和类型依据</summary>'+result.changes.map(x=>'<p>'+esc(x.old)+' → '+esc(x.new)+'<br><small>'+esc(x.why)+'</small></p>').join('')+'</details>';
+ el('dismiss').onclick=()=>box.hidden=true;
+ if(el('seeTrash'))el('seeTrash').onclick=()=>{choose(trashMode);box.hidden=true}
+}
+async function runFiles(action,id){
+ if(updating||saving)return;
+ busyFiles(true);
+ el('progress').textContent=' 正在处理…';
+ try{
+  const result=await post(action,id?{id}:{online:el('online')?.checked??true});
+  if(action==='trash'){
+   const data=db.pending.some(r=>r.id===id)?db.pending:records;
+   const at=data.findIndex(r=>r.id===id);
+   if(at>=0)data.splice(at,1);
+   db.trash=result.trash;
+   draw();notice(result);
+  }else{
+   busyFiles(false);
+   try{sessionStorage.setItem('paperUpdate',JSON.stringify(result))}catch{alert(result.message)}
+   location.reload();
+  }
+ }catch(err){notify(err)}
+ finally{busyFiles(false);el('progress').textContent=''}
+}
+el('quickUpdate').onclick=el('update').onclick=()=>runFiles('update');
+el('guide').addEventListener('cancel',e=>{if(updating)e.preventDefault()});
+try{const result=sessionStorage.getItem('paperUpdate');if(result){sessionStorage.removeItem('paperUpdate');notice(JSON.parse(result))}}catch{}
+const projectsOf=r=>labels.groups.filter(g=>(labels.items[r.id]?.projects||[]).includes(g.id));
+const tagsOf=r=>labels.items[r.id]?.tags??r.tags;
+function isShown(r){
+ if(mode===fav)return stars.has(r.id);
+ if(mode==='待发表')return r.draft;
+ if(mode.startsWith('@'))return projectsOf(r).some(g=>g.id===mode.slice(1));
+ return !r.draft&&(mode===all||r.group===mode)
+}
+function refreshText(){
+ for(const r of records)r.search=norm([r.title,r.surname,r.authors,r.journal,r.source,r.doi,r.year,r.kind,r.group,r.absolute,...tagsOf(r),...projectsOf(r).map(g=>g.name+' '+g.group),...r.projects].join(' '));
+}
+function groupChoices(current){
+ let a=[...new Set([...groups,...labels.groups.map(g=>g.group),current].filter(Boolean))];
+ el('directions').innerHTML=a.map(n=>'<option value="'+esc(n)+'"></option>').join('');
+ el('direction').value=current||a[0]||'';
+}
+let currentId='',working=null,activeItem=null;
+const manage=el('manage'),editor=el('editor');
+function openProject(id='',parent=''){
+ if(!canEdit())return;
+ currentId=id;
+ const g=labels.groups.find(g=>g.id===id);
+ groupChoices(g?.group||parent||(groups.includes(mode)?mode:''));
+ el('projectName').value=g?.name||'';
+ el('projectTitle').textContent=g?'管理项目':'新建项目';
+ el('deleteProject').hidden=!g;el('projectError').textContent='';
+ manage.showModal();el('projectName').focus()
+}
+async function projectData(){
+ const group=el('direction').value.trim(),name=el('projectName').value.trim();
+ if(!group||!name){el('projectError').textContent='请输入研究方向和项目名';return}
+ if(labels.groups.some(g=>g.id!==currentId&&g.group===group&&g.name===name)){el('projectError').textContent='该方向下已有同名项目';return}
+ const next=structuredClone(labels);
+ let g=next.groups.find(g=>g.id===currentId);
+ if(!g){g={id:crypto.randomUUID()};next.groups.push(g)}
+ Object.assign(g,{group,name});
+ if(!await commit(next))return;
+ manage.close();if(editor.open){working.projects.add(g.id);await saveItem()}else choose('@'+g.id)
+}
+el('projectForm').onsubmit=e=>{e.preventDefault();projectData()};
+el('deleteProject').onclick=async()=>{
+ if(!confirm('删除这个项目及其标签？馆藏 PDF 不会被删除。'))return;
+ const next=structuredClone(labels);next.groups=next.groups.filter(g=>g.id!==currentId);
+ for(const t of Object.values(next.items))t.projects=t.projects.filter(i=>i!==currentId);
+ if(await commit(next)){manage.close();choose(all)}
+};
+function renderEditor(){
+ el('selectedTags').innerHTML=[...working.tags].map(t=>'<button class="tag" data-remove="'+esc(t)+'">'+esc(t)+' ×</button>').join('')||'<small>暂无标签</small>';
+ el('projectChecks').innerHTML=labels.groups.map(g=>'<label><input type="checkbox" value="'+g.id+'" '+(working.projects.has(g.id)?'checked':'')+'> '+esc(g.group)+' / '+esc(g.name)+'</label>').join('')||'<small>还没有自建项目</small>';
+}
+function editItem(id){
+ if(!canEdit())return;
+ activeItem=records.find(r=>r.id===id);
+ working={tags:new Set(tagsOf(activeItem)),projects:new Set(projectsOf(activeItem).map(g=>g.id))};
+ el('editingTitle').textContent=activeItem.title;
+ el('tagInput').value='';
+ el('tagOptions').innerHTML=[...new Set(records.flatMap(tagsOf))].sort().map(t=>'<option value="'+esc(t)+'"></option>').join('');
+ renderEditor();editor.showModal()
+}
+function collectInput(){
+ for(const t of el('tagInput').value.split(/[,，、]/).map(t=>t.trim()).filter(Boolean))working.tags.add(t);
+ el('tagInput').value='';
+}
+async function addTag(){collectInput();return saveItem()}
+el('selectedTags').onclick=e=>{if(e.target.dataset.remove){working.tags.delete(e.target.dataset.remove);saveItem()}};
+el('projectChecks').onchange=e=>{const x=e.target;x.checked?working.projects.add(x.value):working.projects.delete(x.value);saveItem()};
+el('resetTags').onclick=()=>{working.tags=new Set(activeItem.tags);saveItem()};
+el('addTag').onclick=addTag;
+el('tagInput').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();addTag()}};
+el('tagProject').onclick=()=>openProject('',activeItem.group);
+async function saveItem(){
+ const next=structuredClone(labels);
+ const values={tags:[...working.tags],projects:[...working.projects]};
+ next.items[activeItem.id]=values;
+ if(!await commit(next)){
+  working={tags:new Set(tagsOf(activeItem)),projects:new Set(projectsOf(activeItem).map(g=>g.id))};
+  renderEditor();return false
+ }
+ renderEditor();draw();return true
+}
+el('saveTags').onclick=async()=>{
+ if(el('tagInput').value.trim()&&!await addTag())return;
+ editor.close()
+};
+for(const d of [editor,manage])d.addEventListener('cancel',e=>{if(saving)e.preventDefault()});
+for(const b of document.querySelectorAll('[data-cancel]'))b.onclick=()=>b.closest('dialog').close();
+el('newProject').onclick=()=>openProject();
+el('editProject').onclick=()=>openProject(mode.slice(1));
+el('backup').onclick=()=>{
+ if(!canEdit())return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(labels,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='项目标签.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+el('restore').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+ const x=JSON.parse(await f.text());
+ const strings=a=>Array.isArray(a)&&a.every(t=>typeof t==='string');
+ if(!Array.isArray(x.groups)||!x.groups.every(g=>typeof g.group==='string'&&typeof g.name==='string'&&/^[a-f0-9-]{36}$/.test(g.id))||!x.items||Array.isArray(x.items)||typeof x.items!=='object'||!Object.entries(x.items).every(([k,v])=>/^[a-f0-9]{64}$/.test(k)&&strings(v.tags)&&strings(v.projects)))throw Error();
+ if(!x.stars)x.stars=[...stars];if(confirm('恢复备份将替换本机的项目与标签，所有浏览器都会看到变更。继续吗？')&&await commit(x)){el('about').close();choose(all)}
+ }catch{alert('请使用文献库导出的项目标签文件。')}finally{e.target.value=''}
+};
+
+
+function nav(){
+ let s='',items=[];
+ function btn(name,n,icon,m,t=''){items.push([m,t]);s+='<button data-n="'+(items.length-1)+'" class="'+(t?'sub ':'')+(mode===m&&sub===t?'on':'')+'">'+(icon?ico(icon):'')+esc(name)+'<small>'+n+'</small></button>'}
+ btn(all,records.filter(r=>!r.draft).length,'all',all);btn(fav,records.filter(r=>stars.has(r.id)).length,'star',fav);
+ s+='<div class="eyebrow">研究方向</div>';
+ groups.forEach((m,i)=>{let a=records.filter(r=>!r.draft&&r.group===m);btn(m,a.length,'grid',m);
+ if(mode===m){
+ const count=t=>a.filter(r=>r.topic===t||r.topic.startsWith(t+'/')).length;
+ function tree(prefix,level){db.folders.filter(f=>f.startsWith(prefix+'/')&&!f.slice(prefix.length+1).includes('/')).sort((x,y)=>count(y.slice(m.length+1))-count(x.slice(m.length+1))||x.localeCompare(y,'zh')).forEach(f=>{const t=f.slice(m.length+1);btn('　'.repeat(level)+f.split('/').at(-1),count(t),'',m,t);tree(f,level+1)})}
+ tree(m,0)
+ }});
+ for(const dir of new Set(labels.groups.map(g=>g.group))){
+ s+='<div class="eyebrow">'+esc(dir)+' · 项目</div>';
+ for(const g of labels.groups.filter(x=>x.group===dir))btn(g.name,records.filter(r=>projectsOf(r).some(x=>x.id===g.id)).length,'grid','@'+g.id)
+ }
+ s+='<div class="eyebrow">整理</div>';btn('待发表',records.filter(r=>r.draft).length,'book','待发表');btn(wait,db.pending.length,'pending',wait);btn(trashMode,db.trash.length,'bin',trashMode);
+ el('nav').innerHTML=s;el('nav').onclick=e=>{const b=e.target.closest('button');if(b)choose(...items[b.dataset.n])}
+}
+function entry(r){
+ const a='<a href="#" data-open="'+r.id+'" ',pdf=a+'class="pdf" title="打开本机 PDF">'+ico('pdf')+' PDF</a>';
+ const copyPath=path=>'<div class="pathline"><button class="copy" data-copy="'+esc(path)+'">复制路径</button><span dir="ltr">'+esc(path)+'</span></div>';
+ if(mode===trashMode)return '<article><div class="entry"><strong class="title">'+esc(r.name)+'</strong><div class="meta">移入时间　'+esc(r.time)+'</div><div class="detail">原位置　'+esc(r.original)+'</div>'+copyPath(r.absolute)+'</div><button class="mini" data-recover="'+r.id+'">恢复到原位置</button></article>';
+ const ops='<div class="paperOps">'+pdf+'<button class="removePaper" data-trash="'+r.id+'" title="从文献库移除，保留原文件，可在垃圾箱恢复">移入垃圾箱</button></div>';
+ if(mode===wait)return '<article><div class="entry">'+a+'class="title">'+esc(r.name)+'</a><div class="meta">'+esc(r.reason)+'　<button class="mini" data-verify="'+r.id+'">补全信息</button></div>'+copyPath(r.absolute)+'</div>'+ops+'</article>';
+ const on=stars.has(r.id);
+ return '<article><button aria-label="收藏" aria-pressed="'+on+'" class="star '+(on?'active':'')+'" data-id="'+r.id+'">'+ico('star')+'</button><div class="entry">'+a+'class="title">'+esc(r.title)+'</a><div class="meta"><b>'+esc(r.surname)+'</b><span>'+esc(r.year)+'</span><span title="'+esc(r.source)+'">'+esc(r.journal||r.source)+'</span><span>'+r.n+' 页</span></div><div class="labels"><span class="kind">'+(r.draft?'待发表 · ':'')+r.kind+'</span>'+projectsOf(r).map(g=>'<button class="tag projectChip" data-project="'+g.id+'">'+esc(g.name)+'</button>').join('')+tagsOf(r).map(t=>'<button class="tag '+''+'" data-tag="'+esc(t)+'">'+esc(t)+'</button>').join('')+'<button class="edit" data-edit="'+r.id+'">＋ 编辑标签</button></div>'+copyPath(r.absolute)+'<details class="detail"><summary>书目信息与来源目录</summary><div>'+esc(r.authors||r.surname)+'<br>'+esc(r.why)+(r.ref?' · <a href="'+esc(r.ref)+'" target="_blank" rel="noopener">书目来源</a>':'')+(r.doi?' · <a href="https://doi.org/'+encodeURI(r.doi)+'" target="_blank" rel="noopener">'+esc(r.doi)+'</a>':'')+'<br>所在目录　'+esc([r.group,r.topic].filter(Boolean).join(" / "))+'</div></details></div>'+ops+'</article>'
+}
+function draw(){
+ refreshText();nav();const terms=q.value.trim().split(/\s+/).map(norm),pending=mode===wait||mode===trashMode;
+ el('trashFolder').hidden=mode!==trashMode;
+ $('.bar').hidden=pending;el('reset').hidden=!(q.value||proj.value||yr.value||kind!=='全部');
+ let list=pending?(mode===trashMode?db.trash:db.pending).filter(r=>terms.every(w=>norm(r.name).includes(w))):records.filter(r=>isShown(r)&&(!sub||r.topic===sub||r.topic.startsWith(sub+'/'))&&(kind==='全部'||r.type===kind)&&(!proj.value||r.projects.includes(proj.value))&&(!yr.value||r.year===yr.value)&&terms.every(w=>r.search.includes(w)));
+ if(!pending)list.sort((a,b)=>[()=>b.year-a.year,()=>a.year-b.year,()=>b.added.localeCompare(a.added),()=>a.surname.localeCompare(b.surname)][sort.selectedIndex]()||a.title.localeCompare(b.title));
+ const g=labels.groups.find(g=>'@'+g.id===mode);el('editProject').hidden=!g;$('h1').textContent=g?g.group+' / '+g.name:sub||mode;el('info').textContent=mode===trashMode?list.length+' 份文件，保留至手动处理':pending?list.length+' 份资料需要补充信息':list.length+' 篇文献　·　'+new Set(list.map(r=>r.group+'/'+r.topic)).size+' 个主题';
+ el('types').innerHTML=['全部','论文','综述','专著','学位论文','研究报告','其他文档'].map(t=>'<button class="'+(t===kind?'chosen':'')+'">'+t+'</button>').join('');
+ let n=Math.max(1,Math.ceil(list.length/size));page=Math.min(n,page);
+ const start='<div class="empty starter">'+ico('book')+'<h2>从第一篇文献开始</h2><p>先建好自己的目录，或直接导入 PDF。之后可以随时调整分类。</p><div><button id="make" class="plain">新建目录</button>　<button id="importFirst" class="action">导入文献</button></div></div>';
+ el('list').innerHTML=list.slice((page-1)*size,page*size).map(entry).join('')||(mode===all&&!records.length&&!q.value?start:'<div class="empty">当前没有符合条件的文献　<button id="clear">查看全部文献</button></div>');
+  el('pages').innerHTML=n===1?'':'<button '+(page===1?'disabled':'')+' data-step="-1">上一页</button>　'+page+' / '+n+'　<button '+(page===n?'disabled':'')+' data-step="1">下一页</button>'
+}
+el('list').onclick=async e=>{const a=e.target.closest('[data-open]');if(a){e.preventDefault();openPdf(a.dataset.open);return}let b=e.target.closest('button');if(!b)return;if(b.id==='make'){newFolder();return}if(b.id==='importFirst'){el('guide').showModal();return}if(b.dataset.verify){verifyItem(b.dataset.verify);return}if(b.dataset.trash)return runFiles('trash',b.dataset.trash);if(b.dataset.recover)return runFiles('restore',b.dataset.recover);if(b.dataset.edit){editItem(b.dataset.edit);return}if(b.dataset.project){choose('@'+b.dataset.project);return}if(b.dataset.copy){try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='已复制';setTimeout(()=>b.textContent='复制路径',1400)}catch{window.prompt('浏览器未允许自动复制，请按 Ctrl+C 复制',b.dataset.copy)}return}if(b.id==='clear')choose(all);else if(b.dataset.tag){mode=mode==='待发表'?'待发表':all;sub='';reset();q.value=b.dataset.tag;draw();scrollTo(0,0)}else{const id=b.dataset.id,selected=new Set(stars);if(selected.has(id))selected.delete(id);else selected.add(id);
+if(await commit({...labels,stars:[...selected]})){if(mode===fav)draw();else{nav();b.classList.toggle('active');b.setAttribute('aria-pressed',stars.has(id))}}}};
+el('types').onclick=e=>{if(e.target.tagName==='BUTTON'){kind=e.target.textContent;page=1;draw()}};
+el('pages').onclick=e=>{if(e.target.dataset.step){page+=Number(e.target.dataset.step);draw();scrollTo(0,0)}};
+for(const e of [q,yr,sort,proj])e.oninput=()=>{page=1;draw()};
+el('home').onclick=()=>choose(all);el('reset').onclick=()=>{reset();draw()};el('menu').onclick=()=>$('aside').classList.toggle('open');
+el('help').onclick=()=>el('about').showModal();el('add').onclick=()=>el('guide').showModal();$('.close').onclick=()=>{if(!updating)el('guide').close()};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&e.target!==q&&!document.querySelector('dialog[open]')){e.preventDefault();q.focus();scrollTo(0,0)}if(e.key==='Escape')$('aside').classList.remove('open')});draw();readDisk(true);
+</script></html>
