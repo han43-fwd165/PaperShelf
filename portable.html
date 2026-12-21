@@ -17,10 +17,41 @@ main{margin-left:252px;padding:0 clamp(24px,4.1vw,80px) 42px;max-width:1640px}.t
 #notice:has(#seeTrash){position:fixed;bottom:22px;right:22px;max-width:90vw;box-shadow:0 3px 20px #09342722;z-index:3;border:1px solid #aecfc1}#notice button{margin-left:12px;text-decoration:underline}#notice details{max-height:230px;overflow:auto}#notice p{margin:4px 0}
 #trashFolder{margin:0 12px;color:#176b59;text-decoration:underline;position:relative}
 @media(max-width:700px){.top{gap:6px;flex-wrap:wrap;height:auto;padding:12px 0}.top .search{flex-basis:70%}.paperOps{position:absolute;bottom:7px;left:40px;flex-direction:row}.paperOps .pdf{position:static}.paperOps button{white-space:nowrap}article{padding-bottom:52px}}
+
+.navRow{display:flex;align-items:center;gap:2px}
+.navRow>button:first-child{min-width:0;flex:1;padding-right:6px}
+.navRow svg{flex:none}
+.navRow .shortcut{width:28px;justify-content:center;padding:6px 0;color:#9dd6c9}
+.shortcut svg{width:16px;height:16px}
+.projectRow{margin-left:18px;border-left:1px solid #416462;padding-left:4px}
+.projectRow button{font-size:13px;padding:6px 8px;color:#c5ded9}
+.projectRow .changeProject,.projectRow .removeProject{font-size:12px;width:auto;flex:none;padding:6px 5px}
+.projectRow .changeProject{color:#98ddc4}
+.projectRow .removeProject{color:#e8bbb0}
+.projectRow .removeProject:hover{background:#693e3b;color:white}
+#scopeActions,#scopeTags,#suggestions,#presetList{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#scopeActions{margin:0 0 15px}
+#scopeTags:not(:empty){margin-bottom:16px}
+#scopeTags button,#suggestions button,#presetList button,#scopeActions button{padding:5px 10px;border:1px solid #cee2db;border-radius:7px;background:#fff;color:#176b59;font-size:13px;overflow-wrap:anywhere}
+#scopeTags button[aria-pressed=true],#scopeActions button:hover,#suggestions button:hover{background:#176b59;color:white}
+#scopeActions #removeCurrent,.danger{color:#a03930;border-color:#e7c7c2}
+#scopeActions #removeCurrent:hover,.action.danger{color:white;background:#9c392f}
+#scopeActions #editProject{margin:0}
+#directionEditor,#confirmRemoval{width:min(460px,92vw);padding:24px;overflow-wrap:anywhere}
+#suggestions:not(:empty){margin-top:12px}
+#presetForm .line{align-items:stretch}
+#presetForm input{margin:0;min-width:0}
+#presetError{color:#a03930}
+#presetList button:hover{background:#fcece9;color:#a03930}
+#manage .ops{flex-wrap:wrap;gap:12px}
 </style>
 <aside><button class="brand" id="home"></button><nav id="nav"></nav><button class="foot" id="newProject">＋ 新建项目</button><button class="foot" id="newFolder">＋ 新建目录</button><div class="footer"><button class="foot" data-folder="root">打开数据文件夹</button><button class="foot" id="help">使用说明</button><a class="foot" href="/catalog.csv" download="文献清单.csv" id="export">导出文献清单</a><button class="foot" id="exitApp">退出程序</button></div></aside>
 <main><div class="top"><button class="mobile" id="menu" aria-label="分类"></button><label class="search"><span id="glass"></span><input id="q" type="search" placeholder="搜索题名、作者、主题、期刊、DOI 或项目" autocomplete="off"><kbd>/</kbd></label><button class="action" id="quickUpdate">更新文献库</button><button class="action" id="add">导入文献</button></div>
-<div class="head"><svg viewBox="0 0 360 110" id="flow" aria-hidden="true"></svg><h1></h1><span id="info"></span><button hidden id="trashFolder" data-folder="trash">打开垃圾箱文件夹</button><span id="diskStatus" role="status">正在读取本地文件…</span><div id="recover" hidden><button id="retryDisk">刷新页面</button></div><button id="editProject" class="mini" hidden>管理项目</button><button id="reset" hidden>清除筛选</button></div>
+<div class="head"><svg viewBox="0 0 360 110" id="flow" aria-hidden="true"></svg><h1></h1><span id="info"></span><button hidden id="trashFolder" data-folder="trash">打开垃圾箱文件夹</button><span id="diskStatus" role="status">正在读取本地文件…</span><div id="recover" hidden><button id="retryDisk">刷新页面</button></div><button id="reset" hidden>清除筛选</button></div>
+<div id="scopeActions" hidden>
+<button id="editProject" hidden>修改项目</button><button id="removeCurrent" hidden>删除项目</button>
+<button id="addChild">＋ 新建子项目</button><button id="addPreset">＋ 添加标签</button>
+</div><div id="scopeTags"></div>
 <div class="bar"><div class="types" id="types"></div><div class="filters"><select id="project" aria-label="来源目录"></select><select id="year" aria-label="发表年份"></select><select id="sort" aria-label="排序"><option>年份从新到旧</option><option>年份从旧到新</option><option>最近加入</option><option>第一作者</option></select></div></div>
 <div id="notice" role="status" hidden></div><div id="list" class="list"></div><div class="pages" id="pages"></div></main>
 <dialog id="guide"><button class="close" aria-label="关闭">×</button><h2>向文献库添加 PDF</h2>
@@ -37,7 +68,7 @@ main{margin-left:252px;padding:0 clamp(24px,4.1vw,80px) 42px;max-width:1640px}.t
 <p>点击“导入文献”，把 PDF 复制到文件夹后点击“更新文献库”。也可以在资源管理器里新建子目录，调整文件位置后再更新。</p>
 <p>点击标题打开 PDF。按 / 搜索，多个词用空格隔开。点“编辑标签”选择项目，项目、标签和收藏都保存在本机。</p>
 <p>完整备份时，请退出程序并复制整个“我的文献库”文件夹。下列操作仅包含项目、标签和收藏。详细操作见压缩包内的《使用说明》。</p>
-<button id="backup" class="mini">导出项目标签</button><label class="mini" id="restoreLabel">导入项目标签<input type="file" id="restore" accept=".json"></label></dialog>
+<p>点研究方向可新建子项目或添加常用标签。在文献的“编辑标签”中勾选项目、选用标签。点项目旁的“修改”可改名或更换研究方向。“删除”只解除项目关联，保留文献。</p><button id="backup" class="mini">导出项目标签</button><label class="mini" id="restoreLabel">导入项目标签<input type="file" id="restore" accept=".json"></label></dialog>
 <dialog id="folderDialog"><form id="folderForm"><h2>新建目录</h2><label>上级目录<select id="parent"></select></label><label>目录名称<input id="folderName" required maxlength="70" placeholder="输入研究方向或主题"></label>
 <label>自动分类关键词（可选）<textarea rows="4" id="words" placeholder="每行一个词组，匹配文献题名"></textarea></label><p class="hint">新论文命中任一关键词即归入此目录。匹配多个目录时，请在“待核对”中选择。</p>
 <div class="ops"><button type="button" data-cancel>取消</button><button type="submit" class="action">创建目录</button></div></form></dialog>
@@ -52,14 +83,27 @@ main{margin-left:252px;padding:0 clamp(24px,4.1vw,80px) 42px;max-width:1640px}.t
 <div class="line"><strong>所属项目</strong><button class="mini" id="tagProject">＋ 新建项目</button></div>
 <div id="projectChecks"></div>
 <div class="line"><strong>主题标签</strong><button class="mini" id="resetTags">恢复自动标签</button></div>
-<div id="selectedTags" class="labels"></div>
+<div id="selectedTags" class="labels"></div><div id="suggestions"></div>
 <div class="line"><input id="tagInput" placeholder="输入或选择标签，回车添加" list="tagOptions" maxlength="100"><button class="mini" id="addTag">添加</button></div>
 <p class="hint" id="editorState" role="status">修改自动保存到本机，不会移动 PDF。</p>
 <div class="ops"><button id="saveTags" class="action">完成</button></div></dialog>
+<dialog id="confirmRemoval" aria-labelledby="removeTitle">
+<h2 id="removeTitle">删除项目</h2><p id="removeSummary"></p>
+<p class="hint">只删除这个项目及其文献关联。PDF、文件夹、标签、收藏和其他项目都会保留。</p>
+<div class="ops"><button type="button" class="mini" data-cancel autofocus>取消</button><button type="button" class="action danger" id="confirmDelete">确认删除</button></div>
+</dialog>
+<dialog id="directionEditor" aria-labelledby="presetTitle">
+<form id="presetForm"><h2 id="presetTitle">方向标签</h2>
+<p class="hint">在这个方向的文献中点「编辑标签」，即可选用这里的标签。添加标签不会自动标记所有文献。</p>
+<div class="line"><input id="presetName" type="text" placeholder="输入标签名" aria-label="标签名" maxlength="100" required><button type="submit" class="action">添加标签</button></div>
+<div role="status" id="presetError"></div><div id="presetList"></div>
+<p class="hint">点 × 移除常用标签，已标记的文献保持不变。</p>
+<div class="ops"><button type="button" data-cancel class="mini">完成</button></div>
+</form></dialog>
 <dialog id="manage"><form id="projectForm"><h2 id="projectTitle">新建项目</h2>
 <label>研究方向<input type="text" list="directions" id="direction" required maxlength="60" placeholder="选择或输入新的研究方向"></label>
 <label>项目名称<input type="text" id="projectName" required maxlength="60" placeholder="输入小项目名称"></label>
-<p class="hint">创建后，点击文献的“编辑标签”将它加入项目。</p><div id="projectError"></div>
+<p id="projectHint" class="hint"></p><div id="projectError"></div>
 <div class="ops"><button type="button" id="deleteProject">删除项目</button><button type="button" data-cancel>取消</button><button type="submit" class="action">保存项目</button></div></form></dialog>
 <script>
 const db=/*CATALOG*/;
@@ -77,7 +121,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').re
 const records=db.rows.map(r=>({...r,type:r.kind.includes('士论文')?'学位论文':r.kind,text:norm([r.title,r.surname,r.authors,r.journal,r.source,r.doi,r.year,r.kind,r.group,r.topic,...r.tags,r.absolute,...r.projects].join(' '))}));
 function options(e,head,arr){e.innerHTML='<option value="">'+head+'</option>'+arr.map(v=>'<option>'+esc(v)+'</option>').join('')}
 options(proj,'来源目录',[...new Set(records.flatMap(r=>r.projects))].sort());options(yr,'全部年份',[...new Set(records.map(r=>r.year))].sort().reverse());
-function reset(){q.value=proj.value=yr.value='';kind='全部';page=1}
+function reset(){tagFilter='';q.value=proj.value=yr.value='';kind='全部';page=1}
 function choose(m,t=''){el('notice').hidden=true;mode=m;sub=t;reset();$('aside').classList.remove('open');draw();scrollTo(0,0)}
 const endpoint='/labels';
 const storeKey='/*LOCAL_KEY*/';
@@ -93,7 +137,7 @@ function status(text,error=false){
 function editorMessage(text,error){return error?text:text.includes('保存中')?text:'修改自动保存到本机，不会移动 PDF。'}
 function setBusy(value){
  saving=value;
- for(const node of document.querySelectorAll('#manage button,#editor button,#editor input,#manage input,#newProject,#restore,.star,.edit,#editProject'))node.disabled=value;
+ for(const node of document.querySelectorAll('#manage button,#editor button,#editor input,#manage input,#newProject,#restore,.star,.edit,#scopeActions button,#directionEditor button,#directionEditor input,#confirmRemoval button,nav .shortcut,nav .changeProject,nav .removeProject'))node.disabled=value;
 }
 async function disk(data){
  const headers={'X-Library-Key':storeKey};
@@ -122,7 +166,7 @@ function useState(x){
  }
  labels.stars=[...stars];
  ready=true;
- if(mode.startsWith('@')&&!labels.groups.some(g=>'@'+g.id===mode))mode=all;
+ if(mode.startsWith('@')&&!projectInView() || mode.startsWith(':')&&!labels.groups.some(g=>g.group===mode.slice(1))&&!presets(mode.slice(1)).length){mode=all;reset()}
 }
 function canEdit(){
  if(!ready){alert(msg.textContent||'本地数据正在读取，请稍后重试。');return false}
@@ -234,6 +278,7 @@ const tagsOf=r=>labels.items[r.id]?.tags??r.tags;
 function isShown(r){
  if(mode===fav)return stars.has(r.id);
  if(mode==='待发表')return r.draft;
+ if(mode.startsWith(':'))return !r.draft&&projectsOf(r).some(g=>g.group===mode.slice(1));
  if(mode.startsWith('@'))return projectsOf(r).some(g=>g.id===mode.slice(1));
  return !r.draft&&(mode===all||r.group===mode)
 }
@@ -241,7 +286,7 @@ function refreshText(){
  for(const r of records)r.search=norm([r.title,r.surname,r.authors,r.journal,r.source,r.doi,r.year,r.kind,r.group,r.absolute,...tagsOf(r),...projectsOf(r).map(g=>g.name+' '+g.group),...r.projects].join(' '));
 }
 function groupChoices(current){
- let a=[...new Set([...groups,...labels.groups.map(g=>g.group),current].filter(Boolean))];
+ let a=[...new Set([...groups,...labels.groups.map(g=>g.group),...Object.keys(labels.directionTags||{}),current].filter(Boolean))];
  el('directions').innerHTML=a.map(n=>'<option value="'+esc(n)+'"></option>').join('');
  el('direction').value=current||a[0]||'';
 }
@@ -251,9 +296,10 @@ function openProject(id='',parent=''){
  if(!canEdit())return;
  currentId=id;
  const g=labels.groups.find(g=>g.id===id);
- groupChoices(g?.group||parent||(groups.includes(mode)?mode:''));
+ groupChoices(g?.group||parent||directionInView());
  el('projectName').value=g?.name||'';
- el('projectTitle').textContent=g?'管理项目':'新建项目';
+ el('projectTitle').textContent=g?'修改项目':parent?'新建子项目':'新建项目';
+ el('projectHint').textContent=g?'可以修改名称或更换研究方向，已关联的文献会保留。':'创建后，点击文献的“编辑标签”将它加入项目。';
  el('deleteProject').hidden=!g;el('projectError').textContent='';
  manage.showModal();el('projectName').focus()
 }
@@ -269,13 +315,92 @@ async function projectData(){
  manage.close();if(editor.open){working.projects.add(g.id);await saveItem()}else choose('@'+g.id)
 }
 el('projectForm').onsubmit=e=>{e.preventDefault();projectData()};
-el('deleteProject').onclick=async()=>{
- if(!confirm('删除这个项目及其标签？馆藏 PDF 不会被删除。'))return;
- const next=structuredClone(labels);next.groups=next.groups.filter(g=>g.id!==currentId);
- for(const t of Object.values(next.items))t.projects=t.projects.filter(i=>i!==currentId);
- if(await commit(next)){manage.close();choose(all)}
+
+const removal=el('confirmRemoval'),presetDialog=el('directionEditor');
+let removingId='',presetGroup='',tagFilter='';
+function projectInView(){return labels.groups.find(g=>'@'+g.id===mode)}
+function directionInView(){
+ return projectInView()?.group || (groups.includes(mode)?mode:mode.startsWith(':')?mode.slice(1):'')
+}
+function presets(group){
+ return Object.hasOwn(labels.directionTags||{},group)?labels.directionTags[group]:[]
+}
+function requestRemoval(id){
+ if(!canEdit())return;
+ const g=labels.groups.find(v=>v.id===id);
+ if(!g)return;
+ removingId=id;
+ const count=records.filter(r=>labels.items[r.id]?.projects.includes(id)).length;
+ el('removeSummary').textContent='确定删除「'+g.group+' / '+g.name+'」吗？当前关联 '+count+' 篇文献。';
+ removal.showModal()
+}
+el('confirmDelete').onclick=async()=>{
+ const next=structuredClone(labels);
+ const g=next.groups.find(v=>v.id===removingId);
+ if(!g)return;
+ next.groups=next.groups.filter(v=>v.id!==removingId);
+ for(const item of Object.values(next.items))item.projects=item.projects.filter(id=>id!==removingId);
+ if(!await commit(next)){removal.close();manage.close();return}
+ removal.close();manage.close();
+ if(groups.includes(g.group))choose(g.group);
+ else choose(all);
+ status('已删除项目「'+g.name+'」，文献已保留')
+};
+el('deleteProject').onclick=()=>requestRemoval(currentId);
+el('removeCurrent').onclick=()=>requestRemoval(mode.slice(1));
+el('addChild').onclick=()=>openProject('',directionInView());
+el('addPreset').onclick=()=>openPresets(directionInView());
+function openPresets(group){
+ if(!canEdit())return;
+ presetGroup=group;
+ el('presetTitle').textContent=group+' · 常用标签';
+ el('presetName').value='';el('presetError').textContent='';
+ renderPresets();presetDialog.showModal();el('presetName').focus()
+}
+function renderPresets(){
+ el('presetList').innerHTML=presets(presetGroup).map(t=>'<button type="button" data-drop="'+esc(t)+'" aria-label="移除常用标签 '+esc(t)+'">'+esc(t)+' ×</button>').join('')
+}
+async function savePresets(values){
+ const next=structuredClone(labels);
+ next.directionTags={...next.directionTags,[presetGroup]:values};
+ if(!values.length)delete next.directionTags[presetGroup];
+ if(!await commit(next)){presetDialog.close();return}
+ el('presetError').textContent='';el('presetName').value='';
+ renderPresets();draw();el('presetName').focus()
+}
+el('presetForm').onsubmit=e=>{
+ e.preventDefault();
+ const name=el('presetName').value.trim(),values=presets(presetGroup);
+ if(!name||/[,，、]/.test(name)){el('presetError').textContent='一次请输入一个标签';return}
+ if(values.includes(name)){el('presetError').textContent='此方向已有该标签';return}
+ savePresets([...values,name])
+};
+el('presetList').onclick=e=>{
+ const b=e.target.closest('[data-drop]');
+ if(b)savePresets(presets(presetGroup).filter(t=>t!==b.dataset.drop))
+};
+function directionTools(g){
+ const group=directionInView(),values=presets(group);
+ el('scopeActions').hidden=!group;
+ el('editProject').hidden=el('removeCurrent').hidden=!g;
+ if(!values.includes(tagFilter))tagFilter='';
+ el('scopeTags').innerHTML=values.map(t=>'<button aria-pressed="'+(tagFilter===t)+'" data-filter="'+esc(t)+'">'+esc(t)+'</button>').join('')
+}
+el('scopeTags').onclick=e=>{
+ const b=e.target.closest('[data-filter]');
+ if(b){tagFilter=tagFilter===b.dataset.filter?'':b.dataset.filter;page=1;draw()}
+};
+function suggestedTags(){
+ const dirs=[activeItem.group,...labels.groups.filter(g=>working.projects.has(g.id)).map(g=>g.group)];
+ const choices=[...new Set(dirs.flatMap(presets))].filter(t=>!working.tags.has(t));
+ el('suggestions').innerHTML=choices.length?'<span class="hint">方向标签</span>'+choices.map(t=>'<button data-pick="'+esc(t)+'">＋ '+esc(t)+'</button>').join(''):''
+}
+el('suggestions').onclick=e=>{
+ const b=e.target.closest('[data-pick]');
+ if(b){working.tags.add(b.dataset.pick);saveItem()}
 };
 function renderEditor(){
+ suggestedTags();
  el('selectedTags').innerHTML=[...working.tags].map(t=>'<button class="tag" data-remove="'+esc(t)+'">'+esc(t)+' ×</button>').join('')||'<small>暂无标签</small>';
  el('projectChecks').innerHTML=labels.groups.map(g=>'<label><input type="checkbox" value="'+g.id+'" '+(working.projects.has(g.id)?'checked':'')+'> '+esc(g.group)+' / '+esc(g.name)+'</label>').join('')||'<small>还没有自建项目</small>';
 }
@@ -313,7 +438,7 @@ el('saveTags').onclick=async()=>{
  if(el('tagInput').value.trim()&&!await addTag())return;
  editor.close()
 };
-for(const d of [editor,manage])d.addEventListener('cancel',e=>{if(saving)e.preventDefault()});
+for(const d of [editor,manage,removal,presetDialog])d.addEventListener('cancel',e=>{if(saving)e.preventDefault()});
 for(const b of document.querySelectorAll('[data-cancel]'))b.onclick=()=>b.closest('dialog').close();
 el('newProject').onclick=()=>openProject();
 el('editProject').onclick=()=>openProject(mode.slice(1));
@@ -328,6 +453,7 @@ el('restore').onchange=async e=>{
  const x=JSON.parse(await f.text());
  const strings=a=>Array.isArray(a)&&a.every(t=>typeof t==='string');
  if(!Array.isArray(x.groups)||!x.groups.every(g=>typeof g.group==='string'&&typeof g.name==='string'&&/^[a-f0-9-]{36}$/.test(g.id))||!x.items||Array.isArray(x.items)||typeof x.items!=='object'||!Object.entries(x.items).every(([k,v])=>/^[a-f0-9]{64}$/.test(k)&&strings(v.tags)&&strings(v.projects)))throw Error();
+ if('directionTags' in x&&(!x.directionTags||typeof x.directionTags!=='object'||Array.isArray(x.directionTags)||!Object.values(x.directionTags).every(strings)))throw Error();
  if(!x.stars)x.stars=[...stars];if(confirm('恢复备份将替换本机的项目与标签，所有浏览器都会看到变更。继续吗？')&&await commit(x)){el('about').close();choose(all)}
  }catch{alert('请使用文献库导出的项目标签文件。')}finally{e.target.value=''}
 };
@@ -338,18 +464,36 @@ function nav(){
  function btn(name,n,icon,m,t=''){items.push([m,t]);s+='<button data-n="'+(items.length-1)+'" class="'+(t?'sub ':'')+(mode===m&&sub===t?'on':'')+'">'+(icon?ico(icon):'')+esc(name)+'<small>'+n+'</small></button>'}
  btn(all,records.filter(r=>!r.draft).length,'all',all);btn(fav,records.filter(r=>stars.has(r.id)).length,'star',fav);
  s+='<div class="eyebrow">研究方向</div>';
- groups.forEach((m,i)=>{let a=records.filter(r=>!r.draft&&r.group===m);btn(m,a.length,'grid',m);
- if(mode===m){
+
+ const directions=new Set([...groups,...labels.groups.map(g=>g.group),...Object.keys(labels.directionTags||{})]);
+ for(const m of directions){
+  const physical=groups.includes(m),key=physical?m:':'+m;
+  const a=records.filter(r=>!r.draft&&(physical?r.group===m:projectsOf(r).some(g=>g.group===m)));
+  s+='<div class="navRow">';
+  btn(m,a.length,'grid',key);
+  const title=esc(m);
+  s+='<button class="shortcut" data-child="'+title+'" aria-label="'+title+' · 新建子项目" title="新建子项目">'+ico('add')+'</button>'+
+     '<button class="shortcut" data-preset="'+title+'" aria-label="'+title+' · 添加标签" title="添加标签"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.5"/></svg></button></div>';
+  for(const g of labels.groups.filter(x=>x.group===m)){
+   s+='<div class="navRow projectRow">';
+   btn(g.name,records.filter(r=>labels.items[r.id]?.projects.includes(g.id)).length,'','@'+g.id);
+   s+='<button class="changeProject" data-change-project="'+g.id+'" title="修改项目 '+esc(g.name)+'">修改</button>'+
+      '<button class="removeProject" data-remove-project="'+g.id+'" title="删除项目 '+esc(g.name)+'">删除</button></div>'
+  }
+  if(physical&&mode===m){
  const count=t=>a.filter(r=>r.topic===t||r.topic.startsWith(t+'/')).length;
  function tree(prefix,level){db.folders.filter(f=>f.startsWith(prefix+'/')&&!f.slice(prefix.length+1).includes('/')).sort((x,y)=>count(y.slice(m.length+1))-count(x.slice(m.length+1))||x.localeCompare(y,'zh')).forEach(f=>{const t=f.slice(m.length+1);btn('　'.repeat(level)+f.split('/').at(-1),count(t),'',m,t);tree(f,level+1)})}
  tree(m,0)
- }});
- for(const dir of new Set(labels.groups.map(g=>g.group))){
- s+='<div class="eyebrow">'+esc(dir)+' · 项目</div>';
- for(const g of labels.groups.filter(x=>x.group===dir))btn(g.name,records.filter(r=>projectsOf(r).some(x=>x.id===g.id)).length,'grid','@'+g.id)
+
+  }
  }
  s+='<div class="eyebrow">整理</div>';btn('待发表',records.filter(r=>r.draft).length,'book','待发表');btn(wait,db.pending.length,'pending',wait);btn(trashMode,db.trash.length,'bin',trashMode);
- el('nav').innerHTML=s;el('nav').onclick=e=>{const b=e.target.closest('button');if(b)choose(...items[b.dataset.n])}
+ el('nav').innerHTML=s;el('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.child)return openProject('',b.dataset.child);
+  if(b.dataset.preset)return openPresets(b.dataset.preset);
+  if(b.dataset.changeProject)return openProject(b.dataset.changeProject);
+  if(b.dataset.removeProject)return requestRemoval(b.dataset.removeProject);
+  choose(...items[b.dataset.n])}
 }
 function entry(r){
  const a='<a href="#" data-open="'+r.id+'" ',pdf=a+'class="pdf" title="打开本机 PDF">'+ico('pdf')+' PDF</a>';
@@ -361,12 +505,12 @@ function entry(r){
  return '<article><button aria-label="收藏" aria-pressed="'+on+'" class="star '+(on?'active':'')+'" data-id="'+r.id+'">'+ico('star')+'</button><div class="entry">'+a+'class="title">'+esc(r.title)+'</a><div class="meta"><b>'+esc(r.surname)+'</b><span>'+esc(r.year)+'</span><span title="'+esc(r.source)+'">'+esc(r.journal||r.source)+'</span><span>'+r.n+' 页</span></div><div class="labels"><span class="kind">'+(r.draft?'待发表 · ':'')+r.kind+'</span>'+projectsOf(r).map(g=>'<button class="tag projectChip" data-project="'+g.id+'">'+esc(g.name)+'</button>').join('')+tagsOf(r).map(t=>'<button class="tag '+''+'" data-tag="'+esc(t)+'">'+esc(t)+'</button>').join('')+'<button class="edit" data-edit="'+r.id+'">＋ 编辑标签</button></div>'+copyPath(r.absolute)+'<details class="detail"><summary>书目信息与来源目录</summary><div>'+esc(r.authors||r.surname)+'<br>'+esc(r.why)+(r.ref?' · <a href="'+esc(r.ref)+'" target="_blank" rel="noopener">书目来源</a>':'')+(r.doi?' · <a href="https://doi.org/'+encodeURI(r.doi)+'" target="_blank" rel="noopener">'+esc(r.doi)+'</a>':'')+'<br>所在目录　'+esc([r.group,r.topic].filter(Boolean).join(" / "))+'</div></details></div>'+ops+'</article>'
 }
 function draw(){
- refreshText();nav();const terms=q.value.trim().split(/\s+/).map(norm),pending=mode===wait||mode===trashMode;
+ refreshText();nav();const g=projectInView();directionTools(g);const terms=q.value.trim().split(/\s+/).map(norm),pending=mode===wait||mode===trashMode;
  el('trashFolder').hidden=mode!==trashMode;
- $('.bar').hidden=pending;el('reset').hidden=!(q.value||proj.value||yr.value||kind!=='全部');
- let list=pending?(mode===trashMode?db.trash:db.pending).filter(r=>terms.every(w=>norm(r.name).includes(w))):records.filter(r=>isShown(r)&&(!sub||r.topic===sub||r.topic.startsWith(sub+'/'))&&(kind==='全部'||r.type===kind)&&(!proj.value||r.projects.includes(proj.value))&&(!yr.value||r.year===yr.value)&&terms.every(w=>r.search.includes(w)));
+ $('.bar').hidden=pending;el('reset').hidden=!(tagFilter||q.value||proj.value||yr.value||kind!=='全部');
+ let list=pending?(mode===trashMode?db.trash:db.pending).filter(r=>terms.every(w=>norm(r.name).includes(w))):records.filter(r=>isShown(r)&&(!tagFilter||tagsOf(r).includes(tagFilter))&&(!sub||r.topic===sub||r.topic.startsWith(sub+'/'))&&(kind==='全部'||r.type===kind)&&(!proj.value||r.projects.includes(proj.value))&&(!yr.value||r.year===yr.value)&&terms.every(w=>r.search.includes(w)));
  if(!pending)list.sort((a,b)=>[()=>b.year-a.year,()=>a.year-b.year,()=>b.added.localeCompare(a.added),()=>a.surname.localeCompare(b.surname)][sort.selectedIndex]()||a.title.localeCompare(b.title));
- const g=labels.groups.find(g=>'@'+g.id===mode);el('editProject').hidden=!g;$('h1').textContent=g?g.group+' / '+g.name:sub||mode;el('info').textContent=mode===trashMode?list.length+' 份文件，保留至手动处理':pending?list.length+' 份资料需要补充信息':list.length+' 篇文献　·　'+new Set(list.map(r=>r.group+'/'+r.topic)).size+' 个主题';
+ $('h1').textContent=g?g.group+' / '+g.name:sub||directionInView()||mode;el('info').textContent=mode===trashMode?list.length+' 份文件，保留至手动处理':pending?list.length+' 份资料需要补充信息':list.length+' 篇文献　·　'+new Set(list.map(r=>r.group+'/'+r.topic)).size+' 个主题';
  el('types').innerHTML=['全部','论文','综述','专著','学位论文','研究报告','其他文档'].map(t=>'<button class="'+(t===kind?'chosen':'')+'">'+t+'</button>').join('');
  let n=Math.max(1,Math.ceil(list.length/size));page=Math.min(n,page);
  const start='<div class="empty starter">'+ico('book')+'<h2>从第一篇文献开始</h2><p>先建好自己的目录，或直接导入 PDF。之后可以随时调整分类。</p><div><button id="make" class="plain">新建目录</button>　<button id="importFirst" class="action">导入文献</button></div></div>';

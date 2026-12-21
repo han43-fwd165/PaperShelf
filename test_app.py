@@ -101,6 +101,13 @@ class LibraryTest(unittest.TestCase):
         self.request("restore", dict(id=self.catalog()["trash"][0]["id"]))
         self.assertTrue(target.is_file())
 
+    def test_direction_tags(self):
+        old = self.request("labels")
+        data = old["data"]
+        data["directionTags"] = {"示例": ["待精读", "方法"]}
+        self.request("labels", data, **{"If-Match": old["version"]})
+        self.assertEqual(self.request("labels")["data"], data)
+
     def test_labels(self):
         labels = self.request("labels")
         self.assertEqual(labels["data"], dict(groups=[], items={}, stars=[]))

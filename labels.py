@@ -25,7 +25,7 @@ def validate(obj):
     def strings(seq):
         return isinstance(seq, list) and all(line(v) for v in seq)
 
-    require(isinstance(obj, dict) and set(obj) <= {"groups", "items", "stars"})
+    require(isinstance(obj, dict) and set(obj) <= {"groups", "items", "stars", "directionTags"})
     require(isinstance(obj.get("groups"), list) and isinstance(obj.get("items"), dict))
     names, ids = set(), set()
     for g in obj["groups"]:
@@ -42,6 +42,10 @@ def validate(obj):
         require(set(v["projects"]) <= ids)
     stars = obj.get("stars", [])
     require(strings(stars) and all(re.fullmatch("[a-f0-9]{64}", k) for k in stars))
+    presets = obj.get("directionTags", {})
+    require(isinstance(presets, dict))
+    for group, tags in presets.items():
+        require(line(group) and strings(tags) and len(tags) == len(set(tags)))
     return obj
 
 
