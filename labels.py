@@ -25,7 +25,8 @@ def validate(obj):
     def strings(seq):
         return isinstance(seq, list) and all(line(v) for v in seq)
 
-    require(isinstance(obj, dict) and set(obj) <= {"groups", "items", "stars", "directionTags", "folderProjects"})
+    allowed = {"groups", "items", "stars", "directionTags", "folderProjects", "directions"}
+    require(isinstance(obj, dict) and set(obj) <= allowed)
     require(isinstance(obj.get("groups"), list) and isinstance(obj.get("items"), dict))
     names, ids = set(), set()
     for g in obj["groups"]:
@@ -38,7 +39,8 @@ def validate(obj):
         ids.add(g["id"])
     for k, v in obj["items"].items():
         require(re.fullmatch("[a-f0-9]{64}", k) and isinstance(v, dict))
-        require(set(v) in ({"tags", "projects"}, {"tags", "projects", "excluded"}))
+        require({"tags", "projects"} <= set(v) <= {"tags", "projects", "excluded", "directions"})
+        require(strings(v.get("directions", [])))
         require(strings(v["tags"]) and strings(v["projects"]) and strings(v.get("excluded", [])))
         require(set(v["projects"]) <= ids and set(v.get("excluded", [])) <= ids)
     links = obj.get("folderProjects", {})
@@ -52,6 +54,16 @@ def validate(obj):
     require(isinstance(presets, dict))
     for group, tags in presets.items():
         require(line(group) and strings(tags) and len(tags) == len(set(tags)))
+    directions = obj.get("directions", [])
+    require(isinstance(directions, list))
+    titles, sources = set(), set()
+    for entry in directions:
+        require(isinstance(entry, dict) and set(entry) == {"name", "source", "hidden"})
+        name, source = entry["name"], entry["source"]
+        require(line(name) and name not in titles and isinstance(entry["hidden"], bool))
+        require(source == "" or (line(source) and source not in sources))
+        titles.add(name)
+        sources.add(source)
     return obj
 
 
