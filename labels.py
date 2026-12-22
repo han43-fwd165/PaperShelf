@@ -25,7 +25,7 @@ def validate(obj):
     def strings(seq):
         return isinstance(seq, list) and all(line(v) for v in seq)
 
-    require(isinstance(obj, dict) and set(obj) <= {"groups", "items", "stars", "directionTags"})
+    require(isinstance(obj, dict) and set(obj) <= {"groups", "items", "stars", "directionTags", "folderProjects"})
     require(isinstance(obj.get("groups"), list) and isinstance(obj.get("items"), dict))
     names, ids = set(), set()
     for g in obj["groups"]:
@@ -38,8 +38,14 @@ def validate(obj):
         ids.add(g["id"])
     for k, v in obj["items"].items():
         require(re.fullmatch("[a-f0-9]{64}", k) and isinstance(v, dict))
-        require(set(v) == {"tags", "projects"} and strings(v["tags"]) and strings(v["projects"]))
-        require(set(v["projects"]) <= ids)
+        require(set(v) in ({"tags", "projects"}, {"tags", "projects", "excluded"}))
+        require(strings(v["tags"]) and strings(v["projects"]) and strings(v.get("excluded", [])))
+        require(set(v["projects"]) <= ids and set(v.get("excluded", [])) <= ids)
+    links = obj.get("folderProjects", {})
+    require(isinstance(links, dict))
+    for path, target in links.items():
+        require(line(path) and "/" in path)
+        require(target is None or (line(target) and target in ids))
     stars = obj.get("stars", [])
     require(strings(stars) and all(re.fullmatch("[a-f0-9]{64}", k) for k in stars))
     presets = obj.get("directionTags", {})

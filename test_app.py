@@ -108,6 +108,18 @@ class LibraryTest(unittest.TestCase):
         self.request("labels", data, **{"If-Match": old["version"]})
         self.assertEqual(self.request("labels")["data"], data)
 
+    def test_folder_projects(self):
+        uid = str(uuid4())
+        paper = "a" * 64
+        data = {
+            "groups": [{"id": uid, "group": "示例", "name": "改名后的项目"}],
+            "items": {paper: {"projects": [], "tags": ["精读"], "excluded": [uid]}},
+            "folderProjects": {"示例/原目录": uid, "示例/已移除": None},
+        }
+        version = self.request("labels")["version"]
+        self.request("labels", data, **{"If-Match": version})
+        self.assertEqual(self.request("labels")["data"], data)
+
     def test_labels(self):
         labels = self.request("labels")
         self.assertEqual(labels["data"], dict(groups=[], items={}, stars=[]))
